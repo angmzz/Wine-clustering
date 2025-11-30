@@ -75,3 +75,31 @@ def PlotClusters2D(data, labels, title="Clusters Visualizados"):
     plt.ylabel(data.columns[1])
     plt.legend(title='Cluster')
     plt.show()
+
+def PlotClusters3D(data, labels, title="Clusters Visualizados 3D"):
+    """
+    Grafica un scatterplot 3D de los clusters.
+    
+    Args:
+        data (pd.DataFrame): Datos de las 3 primeras componentes principales.
+        labels (array): Etiquetas de cluster asignadas.
+        title (str): Título del gráfico.
+    """
+    from mpl_toolkits.mplot3d import Axes3D
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection='3d')
+    
+    # Scatter plot
+    scatter = ax.scatter(data.iloc[:, 0], data.iloc[:, 1], data.iloc[:, 2], 
+                         c=labels, cmap='viridis', s=100, alpha=0.8, edgecolor='k')
+    
+    ax.set_title(title, fontsize=15)
+    ax.set_xlabel(data.columns[0])
+    ax.set_ylabel(data.columns[1])
+    ax.set_zlabel(data.columns[2])
+    
+    # Legend
+    legend1 = ax.legend(*scatter.legend_elements(), title="Cluster")
+    ax.add_artist(legend1)
+    
+    plt.show()
