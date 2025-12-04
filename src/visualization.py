@@ -89,7 +89,6 @@ def PlotClusters3D(data, labels, title="Clusters Visualizados 3D"):
     fig = plt.figure(figsize=(10, 8))
     ax = fig.add_subplot(111, projection='3d')
     
-    # Scatter plot
     scatter = ax.scatter(data.iloc[:, 0], data.iloc[:, 1], data.iloc[:, 2], 
                          c=labels, cmap='viridis', s=100, alpha=0.8, edgecolor='k')
     
@@ -98,7 +97,6 @@ def PlotClusters3D(data, labels, title="Clusters Visualizados 3D"):
     ax.set_ylabel(data.columns[1])
     ax.set_zlabel(data.columns[2])
     
-    # Legend
     legend1 = ax.legend(*scatter.legend_elements(), title="Cluster")
     ax.add_artist(legend1)
     
