@@ -12,46 +12,40 @@ Desde una perspectiva de negocio, el objetivo central reside en la aplicación d
 ### 1. Clonar Repositorio
 
 ```bash
-git clone https://github.com/angmzz/Wine-Clustering.git
+git clone [https://github.com/angmzz/Wine-Clustering.git](https://github.com/angmzz/Wine-Clustering.git)
 cd Wine-Clustering
 ```
 
-### 2. Crear Entorno Virtual
+### 2. Configuración del Entorno
 
-**Windows:**
+Este proyecto soporta tanto **Conda** como **Pip**.
+
+#### Conda
+
 ```bash
-python -m venv venv
+# Crear el entorno con todas las dependencias
+conda env create -f environment.yml
+
+# Activar
+conda activate Wine-Clustering
 ```
 
-**macOS/Linux:**
+#### Venv
 ```bash
-python3 -m venv venv
-```
+# Crear y activar entorno virtual   
+python -m venv .venv
 
-### 3. Activar Entorno Virtual
+# Activar
+.venv\Scripts\activate
 
-**Windows (PowerShell):**
-```bash
-.\venv\Scripts\Activate
-```
-
-**Windows (CMD):**
-```bash
-.\venv\Scripts\activate.bat
-```
-
-**macOS/Linux:**
-```bash
-source venv/bin/activate
-```
-
-### 4. Instalar Dependencias
-
-```bash
+# Instalar dependencias
 pip install -r requirements.txt
+
 ```
 
-### 5. Ejecutar Jupyter Lab
+### 3. Ejecutar Jupyter Lab
+
+Una vez activado el entorno, iniciar servidor:
 
 ```bash
 jupyter lab
